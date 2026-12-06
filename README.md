@@ -1,5 +1,7 @@
 # Trabalho final Inteligencia Computacional Aplicada a Jogos
 
+<https://github.com/kodiitulip/incompetencia-artificial>
+
 Nesse projeto eu Kodie Freitas Sales de matrícula 561525 fiz uma implementação de Maquina de estado Finita e Pathfinding usando A*
 
 Não foram feitos arquivos de testes separados pois todas as funcionabilidades estão sendo testadas na cena [main.tscn]
@@ -14,6 +16,16 @@ Pasos:
 - Caso o [Player] chegue muito proximo do [Guarda] ele entra em estado [FollowTarget] e o perseguirá até que o [Player] escape
 - Não há condições de perda ou vitória
 
+## Justificativa de Escolhas
+
+*Porque a Godot?*
+
+Resposta curta: Godot Good
+
+Resposta Longa: É a engine de jogos que eu estou mais acostumada; Godot permite Prototipação muito veloz; GDScript é simples de escrever; Renderização, Tilemap, A* já implementadas pela engine.
+
+Alternativas: [Bevy], [Love2D], [Raylib], [Macroquad], ...
+
 [main.tscn]: ./src/scenes/main.tscn
 [scripts]: ./src/scripts/
 [Guarda]: ./src/scenes/guard/
@@ -21,6 +33,11 @@ Pasos:
 [Idle]: ./src/scripts/states/idle.gd
 [Patrol]: ./src/scripts/states/patrol.gd
 [FollowTarget]: ./src/scripts/states/follow_target.gd
+
+[Bevy]: https://bevy.org
+[Love2D]: https://love2d.org
+[Raylib]: https://raylib.com
+[Macroquad]: https://macroquad.rs
 
 ---
 
