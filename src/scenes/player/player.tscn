@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bcx1dms5yh7io"]
+
+[ext_resource type="Script" uid="uid://bdlw138f4ly11" path="res://src/scenes/player.gd" id="1_lh6av"]
+[ext_resource type="Texture2D" uid="uid://ckjh3s06x0yyy" path="res://assets/blink.png" id="2_6ap8y"]
+[ext_resource type="Script" uid="uid://c485bmlynwfpr" path="res://src/scripts/state_machine_manager.gd" id="3_w8ig4"]
+[ext_resource type="Script" uid="uid://dkv7cdx6m1u5t" path="res://src/scripts/states/follow_target.gd" id="4_mc3vd"]
+[ext_resource type="Script" uid="uid://dkpbfjxysjfkv" path="res://src/scripts/states/player_idle.gd" id="5_7vxwc"]
+[ext_resource type="Script" uid="uid://ctp6qk3rl6s5" path="res://src/scripts/moving_component.gd" id="6_8tvdu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgv4n"]
+size = Vector2(8, 8)
+
+[node name="Player" type="CharacterBody2D" unique_id=946838694 node_paths=PackedStringArray("movement_component", "state_machine_manager")]
+collision_layer = 0
+script = ExtResource("1_lh6av")
+movement_component = NodePath("MovementComponent")
+state_machine_manager = NodePath("StateMachineManager")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2033326308]
+texture = ExtResource("2_6ap8y")
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 8)
+
+[node name="StateMachineManager" type="Node" parent="." unique_id=1513846095 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_w8ig4")
+initial_state = NodePath("PlayerIdleState")
+metadata/_custom_type_script = "uid://c485bmlynwfpr"
+
+[node name="FollowTargetState" type="Node" parent="StateMachineManager" unique_id=287813930 node_paths=PackedStringArray("state_on_arive_at_point", "movement_component")]
+script = ExtResource("4_mc3vd")
+target_radius = inf
+state_on_arive_at_point = NodePath("../PlayerIdleState")
+movement_component = NodePath("../../MovementComponent")
+metadata/_custom_type_script = "uid://dkv7cdx6m1u5t"
+
+[node name="PlayerIdleState" type="Node" parent="StateMachineManager" unique_id=1240300077 node_paths=PackedStringArray("state_on_target_moved", "movement_component")]
+script = ExtResource("5_7vxwc")
+state_on_target_moved = NodePath("../FollowTargetState")
+movement_component = NodePath("../../MovementComponent")
+metadata/_custom_type_script = "uid://dkpbfjxysjfkv"
+
+[node name="MovementComponent" type="Node" parent="." unique_id=936945453 node_paths=PackedStringArray("actor")]
+script = ExtResource("6_8tvdu")
+speed = 60.0
+actor = NodePath("..")
+metadata/_custom_type_script = "uid://ctp6qk3rl6s5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1235919561]
+shape = SubResource("RectangleShape2D_vgv4n")

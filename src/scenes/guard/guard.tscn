@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://b82a2k2eoelg1"]
+
+[ext_resource type="Script" uid="uid://b7gl4b101s7q5" path="res://src/scenes/guard/guard.gd" id="1_7cedg"]
+[ext_resource type="Texture2D" uid="uid://47wg0amywosq" path="res://assets/creature.png" id="1_ibenf"]
+[ext_resource type="Script" uid="uid://c485bmlynwfpr" path="res://src/scripts/state_machine_manager.gd" id="3_att2e"]
+[ext_resource type="Script" uid="uid://b41uhrnof0ugt" path="res://src/scripts/states/idle.gd" id="4_8206s"]
+[ext_resource type="Script" uid="uid://6lggd24jh8u3" path="res://src/scripts/states/patrol.gd" id="5_q3gsf"]
+[ext_resource type="Script" uid="uid://ctp6qk3rl6s5" path="res://src/scripts/moving_component.gd" id="6_1wth6"]
+[ext_resource type="Script" uid="uid://dkv7cdx6m1u5t" path="res://src/scripts/states/follow_target.gd" id="7_qsh4f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cedg"]
+atlas = ExtResource("1_ibenf")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_att2e"]
+atlas = ExtResource("1_ibenf")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8206s"]
+atlas = ExtResource("1_ibenf")
+region = Rect2(0, 8, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eqmyw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7cedg")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_att2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8206s")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgv4n"]
+size = Vector2(6, 6)
+
+[node name="Guard" type="CharacterBody2D" unique_id=974599440]
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("1_7cedg")
+metadata/_custom_type_script = "uid://b7gl4b101s7q5"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1705515613]
+sprite_frames = SubResource("SpriteFrames_eqmyw")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=816132746]
+shape = SubResource("RectangleShape2D_vgv4n")
+
+[node name="MovementComponent" type="Node" parent="." unique_id=1528029810 node_paths=PackedStringArray("actor")]
+script = ExtResource("6_1wth6")
+actor = NodePath("..")
+metadata/_custom_type_script = "uid://ctp6qk3rl6s5"
+
+[node name="StateMachineManager" type="Node" parent="." unique_id=1023128921 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_att2e")
+initial_state = NodePath("PatrolState")
+metadata/_custom_type_script = "uid://c485bmlynwfpr"
+
+[node name="IdleState" type="Node" parent="StateMachineManager" unique_id=2062691713 node_paths=PackedStringArray("state_on_cooldown", "state_on_target_found", "movement_component")]
+script = ExtResource("4_8206s")
+state_on_cooldown = NodePath("../PatrolState")
+state_on_target_found = NodePath("../FollowTargetState")
+movement_component = NodePath("../../MovementComponent")
+metadata/_custom_type_script = "uid://b41uhrnof0ugt"
+
+[node name="PatrolState" type="Node" parent="StateMachineManager" unique_id=1128109231 node_paths=PackedStringArray("state_on_arive_at_point", "state_on_target_found", "movement_component")]
+script = ExtResource("5_q3gsf")
+state_on_arive_at_point = NodePath("../IdleState")
+state_on_target_found = NodePath("../FollowTargetState")
+movement_component = NodePath("../../MovementComponent")
+metadata/_custom_type_script = "uid://6lggd24jh8u3"
+
+[node name="FollowTargetState" type="Node" parent="StateMachineManager" unique_id=352141491 node_paths=PackedStringArray("state_on_arive_at_point", "movement_component")]
+script = ExtResource("7_qsh4f")
+state_on_arive_at_point = NodePath("../IdleState")
+movement_component = NodePath("../../MovementComponent")
+metadata/_custom_type_script = "uid://dkv7cdx6m1u5t"
